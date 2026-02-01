@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        while (true) {
+            let request = prompt("Có yêu cầu gia hạn mới không? (có/không)");
+
+            if (request === "không") {
+                console.log("Kết thúc chương trình.");
+                break;
+            }
+            if (request === "có") {
+                let readerName = prompt("Tên bạn đọc:");
+                let bookName = prompt("Tên sách:");
+
+                let borrowedDays;
+                let extendDays;
+
+                do {
+                    borrowedDays = parseInt(prompt("Số ngày đã mượn hiện tại (>= 1):"));
+                } while (borrowedDays < 1 || isNaN(borrowedDays));
+
+                do {
+                    extendDays = parseInt(prompt("Số ngày muốn gia hạn thêm (>= 1):"));
+                } while (extendDays < 1 || isNaN(extendDays));
+
+                let totalDays = borrowedDays + extendDays;
+
+                if (totalDays > 60) {
+                    console.log("Không được gia hạn: Tổng thời gian vượt quá 60 ngày tối đa");
+                } else if (borrowedDays > 45) {
+                    console.log("Không được gia hạn: Đã mượn quá lâu (>45 ngày)");
+                } else if (totalDays <= 30) {
+                    console.log("Gia hạn thành công");
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>
